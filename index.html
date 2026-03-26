@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Quest Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="hero">
+      <p class="kicker">NETWORK QUEST</p>
+      <h1>Gamified Networking Roadmap</h1>
+      <p class="subtitle">Dark, fast, and persistent tracking for your checklist. Progress is saved in browser cache (localStorage).</p>
+
+      <section class="stats" aria-label="Progress Stats">
+        <article class="stat-card">
+          <p class="stat-label">Tasks Done</p>
+          <p class="stat-value" id="tasks-done">0 / 0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Completion</p>
+          <p class="stat-value" id="completion-rate">0%</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">XP Earned</p>
+          <p class="stat-value" id="xp-earned">0</p>
+        </article>
+        <article class="stat-card">
+          <p class="stat-label">Bonus XP</p>
+          <p class="stat-value" id="bonus-earned">0</p>
+        </article>
+      </section>
+
+      <section class="level-panel" aria-label="Current Level">
+        <div class="level-line">
+          <span id="current-level">Level pending</span>
+          <span id="next-level">Next level pending</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="xp-progressbar">
+          <div class="progress-fill" id="xp-progress-fill"></div>
+        </div>
+      </section>
+
+      <div class="hero-actions">
+        <button type="button" id="collapse-all">Hide finished sections</button>
+        <button type="button" id="toggle-done">Hide done tasks</button>
+        <button type="button" id="jump-next">Jump to next task</button>
+        <button type="button" id="reset-progress" class="danger">Reset progress</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="toolbar" aria-label="Filters">
+        <label class="search-box" for="search-input">
+          <span>Quick Filter</span>
+          <input id="search-input" type="search" placeholder="Try: subnetting, DNS, Wireshark, route print">
+        </label>
+        <p class="filter-summary" id="filter-summary">Showing all sections.</p>
+      </section>
+
+      <section id="roadmap" class="roadmap" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <footer class="page-footer">Tip: check off as you go. Reload-safe by design.</footer>
+
+  <script src="roadmap-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
